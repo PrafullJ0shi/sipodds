@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sipodds: how often a mutual fund SIP beat a fixed deposit, by start month</title>
+<meta name="description" content="Replay a monthly SIP in an Indian mutual fund from every possible start month on real NAV history. See how many start months beat a fixed deposit, the worst, median and best XIRR. Free, no sign-up.">
+<link rel="canonical" href="https://prafullj0shi.github.io/sipodds/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sipodds: SIP outcomes for every start month">
+<meta property="og:description" content="How often did a 5-year SIP in this fund beat a 7% FD? Real NAV history, every start month.">
+<meta property="og:url" content="https://prafullj0shi.github.io/sipodds/">
+<meta property="og:image" content="https://prafullj0shi.github.io/sipodds/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15161A" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>sipodds</h1>
+    <p class="lede">A fund's page shows one return. Your SIP's return depends on the month you started.
+      This replays a monthly SIP from <em>every</em> start month on the fund's real NAV history.</p>
+  </header>
+
+  <form id="controls" aria-label="SIP settings">
+    <label>Fund
+      <select id="fund"></select>
+    </label>
+    <label>SIP length
+      <select id="years"></select>
+    </label>
+    <label>FD rate, % a year
+      <input id="fd" type="number" min="0" max="15" step="0.1" value="7.0" inputmode="decimal">
+    </label>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <p class="headline"><span id="beat" class="big">-</span> <span id="beatText"></span></p>
+    <dl class="stats">
+      <div><dt>Worst</dt><dd id="worst">-</dd></div>
+      <div><dt>Median</dt><dd id="median">-</dd></div>
+      <div><dt>Best</dt><dd id="best">-</dd></div>
+      <div><dt>Ended below money put in</dt><dd id="lost">-</dd></div>
+    </dl>
+  </section>
+
+  <figure>
+    <div id="chart" role="img" aria-label="XIRR for each start month"></div>
+    <figcaption id="caption"></figcaption>
+  </figure>
+
+  <section class="tables">
+    <div>
+      <h2>Five worst start months</h2>
+      <table id="worstT"><thead><tr><th>Start</th><th>XIRR</th><th>Put in</th><th>Ended at</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div>
+      <h2>Five best start months</h2>
+      <table id="bestT"><thead><tr><th>Start</th><th>XIRR</th><th>Put in</th><th>Ended at</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>How it works</h2>
+    <p>For each start month, a fixed amount (Rs 10,000) is invested on the first NAV date of every month for
+      the chosen number of years, with 0.005% stamp duty from July 2020. The units are valued on the first NAV
+      date of the month after the last instalment, and the XIRR of those cash flows is the return for that
+      start month. The FD is compounded quarterly; a start month "beats the FD" when its XIRR is higher than the
+      FD's effective yearly yield. Both are before tax.</p>
+    <p>The numbers are computed in Python by the <a href="https://github.com/PrafullJ0shi/sipodds">sipodds</a>
+      command line tool from daily NAVs published by AMFI and served by <a href="https://www.mfapi.in/">mfapi.in</a>.
+      Data date: <span id="dataDate">-</span>.</p>
+    <p><strong>Limits.</strong> Past NAVs only. No exit load, no capital gains tax, no expense changes, no fund
+      mergers. Regular plans are included only because they have a longer history. This is not investment advice.</p>
+    <p class="small">Built by Prafull Joshi with AI-assisted coding. Code under the MIT licence.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
