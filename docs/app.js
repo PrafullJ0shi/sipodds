@@ -101,8 +101,25 @@
     rows($("worstT").tBodies[0], order.slice(0, 5), h);
     rows($("bestT").tBodies[0], order.slice(-5).reverse(), h);
     $("dataDate").textContent = f.last;
+    goal(f, y, h);
     const q = new URLSearchParams({ fund: f.code, years: y, fd: fd.toFixed(1) });
     history.replaceState(null, "", "?" + q.toString());
+  }
+
+  function goal(f, y, h) {
+    const target = parseFloat($("target").value), sip = parseFloat($("sip").value);
+    const body = $("goalT").tBodies[0];
+    if (!(target > 0)) { body.innerHTML = ""; $("goalReached").textContent = ""; return; }
+    // final value scales with the monthly amount, so each start month gives the SIP it needed
+    const need = h.value.map((v) => target * f.amount / v).sort((a, b) => a - b);
+    const n = need.length;
+    const at = (q) => need[Math.min(n - 1, Math.ceil(q * n) - 1)];
+    body.innerHTML = [["Every one (" + n + " of " + n + ")", need[n - 1]], ["Three in four", at(0.75)], ["Half", at(0.5)], ["Only the best start month", need[0]]]
+      .map(([k, v]) => `<tr><td>${k}</td><td>${inr(Math.ceil(v / 100) * 100)}</td></tr>`).join("");
+    if (sip > 0) {
+      const ok = need.filter((x) => x <= sip).length;
+      $("goalReached").innerHTML = `<span class="big">${ok} of ${n}</span> ${y}-year start months reached ${inr(target)} with ${inr(sip)} a month.`;
+    } else $("goalReached").textContent = "";
   }
 
   async function selectFund(code) {
@@ -128,6 +145,8 @@
     sel.addEventListener("change", () => selectFund(sel.value));
     $("years").addEventListener("change", render);
     $("fd").addEventListener("input", render);
+    $("target").addEventListener("input", render);
+    $("sip").addEventListener("input", render);
   }
 
   init().catch((e) => { $("beatText").textContent = "Could not load the data: " + e.message; });
