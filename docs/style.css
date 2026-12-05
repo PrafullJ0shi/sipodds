@@ -30,6 +30,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th{font-size:13px;font-weight:400;color:var(--muted);text-align:right;border-bottom:1px solid var(--ink);padding:4px 0}
 td{text-align:right;padding:6px 0;border-bottom:1px solid var(--rule)}
 th:first-child,td:first-child{text-align:left}
+#goal{border-top:1px solid var(--rule);padding-top:24px;margin:32px 0}
+#goalForm{grid-template-columns:1fr 1fr;border-top:0;margin-bottom:16px}
+#goalT td:last-child,#goalT th:last-child{text-align:right}
+#goalReached{margin-top:16px}
 .notes{border-top:1px solid var(--rule);padding-top:24px;font-size:15px}
 .notes p{max-width:720px}
 .small{font-size:13px;color:var(--muted)}
