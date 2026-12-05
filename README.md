@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="pytest: 14 passed" src="https://img.shields.io/badge/pytest-14%20passed-2B40B0">
+  <img alt="pytest: 17 passed" src="https://img.shields.io/badge/pytest-17%20passed-2B40B0">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2B40B0">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2B40B0">
   <a href="docs/RESULTS.md"><img alt="16 funds, 5 and 10 years" src="https://img.shields.io/badge/results-16%20funds-2B40B0"></a>
@@ -84,6 +84,25 @@ Past NAVs, before tax and exit load. Not investment advice.
 Options: `--years`, `--amount` (monthly rupees), `--fd` (percent), `--all` (print every start
 month). `sipodds export` rebuilds the data the web page reads from `funds.json`.
 
+### Plan for a goal
+
+```text
+sipodds goal 120716 --target 1000000 --years 5 --sip 12000
+UTI Nifty 50 Index Fund - Direct Plan - Growth
+Goal: Rs 10,00,000 in 5 years. 107 past start months, Feb 2013 to Dec 2021.
+
+  Rs 18,833 a month would have reached it from every start month (hardest: Apr 2015)
+  Rs 11,817 a month was enough for half of them
+  Rs 9,772 a month was enough from the best start (Oct 2019)
+
+  With Rs 12,000 a month, 60 of 107 start months reached the goal
+```
+
+A SIP's final value grows in proportion to the monthly amount, so each simulated start month
+tells you exactly what it would have needed. The page has the same planner below the tables.
+
+<img alt="Goal planner on the page" src="docs/assets/page-goal.png" width="640">
+
 ## How it works
 
 Each instalment is bought on the first NAV date of the month, with 0.005% stamp duty from July
@@ -105,7 +124,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-14 tests, including XIRR against the standard spreadsheet example, stamp duty and data gaps.
+17 tests, including XIRR against the standard spreadsheet example, stamp duty and data gaps.
 A GitHub Actions workflow for Windows and Ubuntu is in [ci/](ci/).
 
 ## Limits
