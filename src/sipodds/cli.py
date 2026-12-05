@@ -1,4 +1,4 @@
-"""Command line interface: sipodds search | odds | export."""
+"""Command line interface: sipodds search | odds | goal | export."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .nav import fetch, search
+from .goal import plan
 from .sim import every_start, fd_effective, summarise
 
 HORIZONS = (3, 5, 7, 10)
@@ -79,6 +80,31 @@ def cmd_odds(a) -> int:
     return 0
 
 
+def cmd_goal(a) -> int:
+    fund = fetch(a.code, use_cache=not a.no_cache)
+    runs = every_start(fund.navs, a.years)
+    try:
+        g = plan(runs, a.years, a.target, a.sip)
+    except ValueError as e:
+        print(f"{fund.name}: {e}", file=sys.stderr)
+        return 1
+    order = sorted(range(len(runs)), key=lambda i: g.needed[i])
+    print(fund.name)
+    print(f"Goal: {inr(a.target)} in {a.years} years. {len(runs)} past start months, "
+          f"{runs[0].start:%b %Y} to {runs[-1].start:%b %Y}.")
+    print()
+    print(f"  {inr(g.worst_needed)} a month would have reached it from every start month "
+          f"(hardest: {runs[order[-1]].start:%b %Y})")
+    print(f"  {inr(g.median_needed)} a month was enough for half of them")
+    print(f"  {inr(g.needed[order[0]])} a month was enough from the best start ({runs[order[0]].start:%b %Y})")
+    if g.sip is not None:
+        print()
+        print(f"  With {inr(g.sip)} a month, {g.reached} of {len(runs)} start months reached the goal")
+    print()
+    print("Past NAVs, before tax and exit load. Not investment advice.")
+    return 0
+
+
 def cmd_export(a) -> int:
     spec = json.loads(Path(a.funds).read_text("utf-8"))
     out = Path(a.out)
@@ -135,7 +161,19 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--amount", type=float, default=10_000.0)
     e.add_argument("--no-cache", action="store_true")
     e.set_defaults(func=cmd_export)
+
+    _goal_parser(sub)
     return p
+
+
+def _goal_parser(sub) -> None:
+    g = sub.add_parser("goal", help="monthly SIP that would have reached a target amount")
+    g.add_argument("code", type=int, help="AMFI scheme code (see: sipodds search)")
+    g.add_argument("--target", type=float, required=True, help="amount wanted at the end, in rupees")
+    g.add_argument("--years", type=int, default=5)
+    g.add_argument("--sip", type=float, help="your monthly amount: count start months that reached the goal")
+    g.add_argument("--no-cache", action="store_true")
+    g.set_defaults(func=cmd_goal)
 
 
 def main(argv: list[str] | None = None) -> int:
