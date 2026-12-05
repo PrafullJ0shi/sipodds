@@ -1,0 +1,228 @@
+{
+ "generated": "2026-12-05",
+ "funds": [
+  {
+   "code": 120716,
+   "short": "UTI Nifty 50 Index (Direct)",
+   "name": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+   "category": "Other Scheme - Index Funds",
+   "first": "2013-01-02",
+   "last": "2026-12-02",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 100822,
+   "short": "UTI Nifty 50 Index (Regular, longer history)",
+   "name": "UTI Nifty 50 Index Fund - Regular Plan - Growth",
+   "category": "Other Scheme - Index Funds",
+   "first": "2006-04-03",
+   "last": "2026-12-02",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 143341,
+   "short": "UTI Nifty Next 50 Index (Direct)",
+   "name": "UTI - Nifty Next 50 Index Fund - Direct Plan - Growth",
+   "category": "Index Funds - Equity Funds",
+   "first": "2018-06-29",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "code": 122639,
+   "short": "Parag Parikh Flexi Cap (Direct)",
+   "name": "Parag Parikh Flexi Cap Fund - Direct Plan - Growth",
+   "category": "Equity Scheme - Flexi Cap Fund",
+   "first": "2013-05-28",
+   "last": "2026-12-02",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 118955,
+   "short": "HDFC Flexi Cap (Direct)",
+   "name": "HDFC Flexi Cap Fund - Direct Plan - Growth Option",
+   "category": "Equity Scheme - Flexi Cap Fund",
+   "first": "2013-01-01",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 101762,
+   "short": "HDFC Flexi Cap (Regular, longer history)",
+   "name": "HDFC Flexi Cap Fund - Regular Plan - Growth Option",
+   "category": "Equity Scheme - Flexi Cap Fund",
+   "first": "2006-04-03",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 118535,
+   "short": "Franklin India Flexi Cap (Direct)",
+   "name": "Franklin India Flexi Cap Fund - Direct Plan - Growth",
+   "category": "Equity Scheme - Flexi Cap Fund",
+   "first": "2013-01-01",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 100520,
+   "short": "Franklin India Flexi Cap (Regular, longer history)",
+   "name": "Franklin India Flexi Cap Fund - Regular Plan - Growth",
+   "category": "Equity Scheme - Flexi Cap Fund",
+   "first": "2006-04-03",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 119598,
+   "short": "SBI Large Cap (Direct)",
+   "name": "SBI Large Cap Fund - Direct Plan - Growth",
+   "category": "Equity Scheme - Large Cap Fund",
+   "first": "2013-01-02",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 120586,
+   "short": "ICICI Prudential Large Cap (Direct)",
+   "name": "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund) - Direct Plan - Growth",
+   "category": "Equity Scheme - Large Cap Fund",
+   "first": "2013-01-02",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 118825,
+   "short": "Mirae Asset Large Cap (Direct)",
+   "name": "Mirae Asset Large Cap Fund - Direct Plan - Growth",
+   "category": "Equity Schemes - Large Cap Fund",
+   "first": "2013-01-02",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 118989,
+   "short": "HDFC Mid Cap (Direct)",
+   "name": "HDFC Mid Cap Fund - Direct Plan - Growth Option",
+   "category": "Equity Scheme - Mid Cap Fund",
+   "first": "2013-01-01",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 118778,
+   "short": "Nippon India Small Cap (Direct)",
+   "name": "Nippon India Small Cap Fund - Direct Plan - Growth Option",
+   "category": "Equity Scheme - Small Cap Fund",
+   "first": "2013-01-02",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 120503,
+   "short": "Axis ELSS Tax Saver (Direct)",
+   "name": "Axis ELSS- Tax Saver Fund - Direct Plan - Growth Option",
+   "category": "Equity Schemes - ELSS- Tax Saver Fund",
+   "first": "2013-01-02",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 118968,
+   "short": "HDFC Balanced Advantage (Direct)",
+   "name": "HDFC Balanced Advantage Fund - Direct Plan - Growth Option",
+   "category": "Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage",
+   "first": "2013-01-01",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "code": 119788,
+   "short": "SBI Gold Fund (Direct)",
+   "name": "SBI GOLD FUND - Direct Plan - Growth",
+   "category": "Other Scheme - FoF Domestic",
+   "first": "2013-01-02",
+   "last": "2026-12-03",
+   "horizons": [
+    3,
+    5,
+    7,
+    10
+   ]
+  }
+ ]
+}

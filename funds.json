@@ -1,0 +1,18 @@
+[
+ {"code": 120716, "short": "UTI Nifty 50 Index (Direct)"},
+ {"code": 100822, "short": "UTI Nifty 50 Index (Regular, longer history)"},
+ {"code": 143341, "short": "UTI Nifty Next 50 Index (Direct)"},
+ {"code": 122639, "short": "Parag Parikh Flexi Cap (Direct)"},
+ {"code": 118955, "short": "HDFC Flexi Cap (Direct)"},
+ {"code": 101762, "short": "HDFC Flexi Cap (Regular, longer history)"},
+ {"code": 118535, "short": "Franklin India Flexi Cap (Direct)"},
+ {"code": 100520, "short": "Franklin India Flexi Cap (Regular, longer history)"},
+ {"code": 119598, "short": "SBI Large Cap (Direct)"},
+ {"code": 120586, "short": "ICICI Prudential Large Cap (Direct)"},
+ {"code": 118825, "short": "Mirae Asset Large Cap (Direct)"},
+ {"code": 118989, "short": "HDFC Mid Cap (Direct)"},
+ {"code": 118778, "short": "Nippon India Small Cap (Direct)"},
+ {"code": 120503, "short": "Axis ELSS Tax Saver (Direct)"},
+ {"code": 118968, "short": "HDFC Balanced Advantage (Direct)"},
+ {"code": 119788, "short": "SBI Gold Fund (Direct)"}
+]
