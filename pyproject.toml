@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sipodds"
+version = "0.1.0"
+description = "Replay a monthly SIP from every possible start month on real Indian mutual fund NAV history and see how often it beat a fixed deposit."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Prafull Joshi" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["sip", "mutual-fund", "xirr", "india", "personal-finance", "nav", "fixed-deposit"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sipodds = "sipodds.cli:main"
+
+[project.urls]
+Homepage = "https://prafullj0shi.github.io/sipodds/"
+Source = "https://github.com/PrafullJ0shi/sipodds"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
