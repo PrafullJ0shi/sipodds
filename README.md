@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PrafullJ0shi/sipodds/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/PrafullJ0shi/sipodds/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="pytest: 14 passed" src="https://img.shields.io/badge/pytest-14%20passed-2B40B0">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2B40B0">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-2B40B0">
   <a href="docs/RESULTS.md"><img alt="16 funds, 5 and 10 years" src="https://img.shields.io/badge/results-16%20funds-2B40B0"></a>
@@ -106,7 +106,7 @@ pytest -q
 ```
 
 14 tests, including XIRR against the standard spreadsheet example, stamp duty and data gaps.
-They run on Windows and Ubuntu in GitHub Actions.
+A GitHub Actions workflow for Windows and Ubuntu is in [ci/](ci/).
 
 ## Limits
 

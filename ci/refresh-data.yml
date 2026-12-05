@@ -1,0 +1,23 @@
+name: refresh data
+on:
+  schedule:
+    - cron: "30 3 * * 1"   # Mondays 09:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: sipodds export --no-cache && python scripts/results_table.py
+      - run: |
+          git config user.name "Prafull Joshi"
+          git config user.email "prafulljoshi92@gmail.com"
+          git add docs/data docs/RESULTS.md
+          git diff --cached --quiet || git commit -m "Refresh NAV data"
+          git push
