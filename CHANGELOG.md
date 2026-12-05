@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here. Dates are in IST.
 
+## [0.2.0] - 2026-12-05
+
+### Added
+- `sipodds goal`: the monthly SIP that would have reached a target amount from every past start
+  month, from half of them and from the best one; with `--sip`, how many start months reached it.
+- Goal planner on the page, computed from the same stored values as the chart.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

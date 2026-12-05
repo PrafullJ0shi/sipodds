@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sipodds"
-version = "0.1.0"
+version = "0.2.0"
 description = "Replay a monthly SIP from every possible start month on real Indian mutual fund NAV history and see how often it beat a fixed deposit."
 readme = "README.md"
 license = { text = "MIT" }
